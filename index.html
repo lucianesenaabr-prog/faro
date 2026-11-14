@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FARO: Filtro Antifraude de Risco em Operações</title>
+  <meta name="description" content="FARO é o Filtro Antifraude de Risco em Operações. Cole a mensagem suspeita e veja os sinais de golpe Pix antes de devolver qualquer dinheiro.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#topo" aria-label="FARO, Filtro Antifraude de Risco em Operações">
+      <span class="logo-marca">FARO<i></i></span>
+      <span class="logo-sub">Filtro Antifraude de Risco em Operações</span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#sobre">Por que importa</a>
+      <a class="botao-nav" href="#analise">Analisar agora</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <h1>Antifraude para quem vende por Pix.</h1>
+      <div class="hero-lado">
+        <p><strong>FARO</strong> é o <strong>Filtro Antifraude de Risco em Operações</strong>. Cole a mensagem suspeita e veja os sinais de golpe antes de devolver qualquer dinheiro.</p>
+        <div class="hero-botoes">
+          <a class="btn azul" href="#analise">Analisar uma mensagem</a>
+          <button class="btn" id="exemplo-hero" type="button">Ver exemplo</button>
+        </div>
+        <ul class="chips" aria-label="Temas"><li>Pix</li><li>Estorno</li><li>Comprovante falso</li><li>Link suspeito</li><li>Falso suporte</li></ul>
+      </div>
+    </section>
+
+    <section id="analise" class="mesa" aria-label="Analisador">
+      <div class="painel entrada">
+        <div class="painel-topo"><span>MENSAGEM</span><span class="mudo">não estruturada</span></div>
+        <label class="so-leitor" for="texto">Mensagem recebida</label>
+        <textarea id="texto" rows="7" placeholder="Cole aqui a mensagem do &quot;cliente&quot;..."></textarea>
+        <div class="campos">
+          <label>Combinado (R$)<input id="combinado" inputmode="decimal" placeholder="150,00"></label>
+          <label>Ele diz ter pago (R$)<input id="pago" inputmode="decimal" placeholder="500,00"></label>
+          <label class="larga">O dinheiro apareceu no app do seu banco?
+            <select id="caiu">
+              <option value="nao_sei">Ainda não olhei</option>
+              <option value="sim">Sim, apareceu</option>
+              <option value="nao">Não apareceu</option>
+            </select>
+          </label>
+        </div>
+        <div class="acoes">
+          <button id="analisar" class="btn azul" type="button">Analisar</button>
+          <button id="limpar" class="btn" type="button">Limpar</button>
+        </div>
+        <p id="aviso" class="mudo" role="status"></p>
+      </div>
+
+      <div class="pipe" aria-hidden="true">
+        <svg viewBox="0 0 430 220" role="img" aria-label="Etapas da análise">
+          <g class="fio">
+            <path d="M0 40 H60 L110 110"/><path d="M0 110 H110"/><path d="M0 180 H60 L110 110"/>
+            <path d="M110 110 H390"/>
+          </g>
+          <g class="rot"><text x="2" y="32">TEXTO</text><text x="2" y="102">VALORES</text><text x="2" y="172">SALDO</text></g>
+          <g class="no" id="n1"><circle cx="110" cy="110" r="6"/></g>
+          <g class="no" id="n2"><circle cx="180" cy="110" r="6"/></g>
+          <g class="no" id="n3"><circle cx="250" cy="110" r="6"/></g>
+          <g class="no" id="n4"><circle cx="320" cy="110" r="6"/></g>
+          <g class="no" id="n5"><circle cx="390" cy="110" r="8"/></g>
+          <g class="rot centro"><text x="110" y="136">ENTRADA</text><text x="180" y="136">LEITURA</text><text x="250" y="136">SINAIS</text><text x="320" y="136">PONTOS</text><text x="390" y="136">SEMÁFORO</text></g>
+        </svg>
+      </div>
+
+      <div id="saida" class="painel saida" aria-live="polite">
+        <div class="painel-topo"><span>SAÍDA ESTRUTURADA</span><span class="mudo">resultado</span></div>
+        <div class="semaforo" aria-hidden="true"><span id="luz-vermelha"></span><span id="luz-amarela"></span><span id="luz-verde"></span></div>
+        <p id="titulo-resultado" class="veredito">Aguardando mensagem</p>
+        <dl class="linhas">
+          <div><dt>semaforo</dt><dd id="o-semaforo">—</dd></div>
+          <div><dt>pontos</dt><dd id="o-pontos">—</dd></div>
+          <div><dt>sinais</dt><dd id="o-sinais">—</dd></div>
+          <div><dt>acao</dt><dd id="o-acao">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="teste" aria-label="Exemplos">
+      <span class="mudo">OU TESTE COM:</span>
+      <div id="exemplos" class="exemplos"></div>
+      <span class="mudo nota">Mensagens fictícias. Nenhum dado digitado sai do seu aparelho.</span>
+    </section>
+
+    <section id="detalhe" class="detalhe" hidden>
+      <div class="coluna">
+        <h2>Mensagem com os sinais sublinhados</h2>
+        <p id="msg-marcada" class="msg"></p>
+        <h2>Sinais encontrados</h2>
+        <ol id="sinais" class="lista"></ol>
+      </div>
+      <div class="coluna">
+        <h2>O que fazer agora</h2>
+        <ul id="passos" class="lista"></ul>
+      </div>
+    </section>
+
+    <section class="duas">
+      <div id="como">
+        <h2>Como funciona</h2>
+        <p>O FARO lê o texto e os valores que você digitou e compara com uma lista de sinais típicos de golpe: pressa, pedido de devolução, link encurtado, pedido de código e outros. Cada sinal soma pontos, e quanto mais pontos, mais perto do vermelho.</p>
+        <p>Tudo roda no seu navegador, sem servidor, login nem IA.</p>
+      </div>
+      <div id="sobre">
+        <h2>Por que isso importa</h2>
+        <p>Um golpe comum: o "cliente" mostra um comprovante falso, diz que pagou a mais e pede o troco de volta. O dinheiro nunca entrou, mas o comerciante devolve o próprio dinheiro. Conferir o saldo no app do banco, e não o print, evita o prejuízo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>FARO</strong>: Filtro Antifraude de Risco em Operações. Time <strong>LAS</strong>: Linha de Alerta e Segurança.</p>
+    <p><strong>Ferramenta educativa, não substitui a confirmação no app do seu banco.</strong> Hack Brasil 2026, trilha Pagamentos &amp; finanças. Todos os exemplos são fictícios.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
